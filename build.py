@@ -53,7 +53,9 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('./')));
     return;
   }
-  e.respondWith(caches.match(req).then(r => r || fetch(req)));
+  // Le reste (manifeste, icônes) : réseau d'abord, cache si hors ligne.
+  e.respondWith(fetch(req).then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); return r; })
+    .catch(() => caches.match(req, { ignoreSearch: true })));
 });
 """
 
@@ -117,22 +119,13 @@ def construire():
         src = (ROOT / "apps" / f"{outil}.html").read_text(encoding="utf-8")
         m = re.search(r'<meta name="application-version" content="([^"]+)"', src)
         version = m.group(1) if m else "?"
-        empreinte = hashlib.sha256(src.encode()).hexdigest()[:12]
         d = DIST / outil
         d.mkdir()
-        tete = ('<link rel="manifest" href="./manifest.webmanifest">'
-                f'<meta name="theme-color" content="{o["couleur"]}">'
-                '<link rel="icon" href="./icon-192.png">')
-        html = src.replace("</head>", tete + "</head>", 1)
-        i = html.rfind("</body>")
-        corps = INSCRIPTION.replace("__COULEUR__", o["couleur"]).replace("__NOM__", o["nom"])
-        html = html[:i] + corps + html[i:] if i >= 0 else html + corps
-        (d / "index.html").write_text(html, encoding="utf-8")
-        (d / "sw.js").write_text(SW.replace("__NOM__", o["nom"]).replace("__VERSION__", version)
-                                 .replace("__EMPREINTE__", empreinte).replace("__ID__", outil), encoding="utf-8")
-        (d / "icon-192.png").write_bytes(icone_png(outil, 192))
-        (d / "icon-512.png").write_bytes(icone_png(outil, 512))
-        (d / "icon-maskable-512.png").write_bytes(icone_png(outil, 512, True))
+        icones = {
+            "icon-192.png": icone_png(outil, 192),
+            "icon-512.png": icone_png(outil, 512),
+            "icon-maskable-512.png": icone_png(outil, 512, True),
+        }
         manifeste = {
             "id": f"genba-{outil}", "name": o["nom"], "short_name": o["nom"],
             "description": o["description"], "lang": "fr",
@@ -144,7 +137,23 @@ def construire():
                 {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             ],
         }
-        (d / "manifest.webmanifest").write_text(json.dumps(manifeste, ensure_ascii=False, indent=2), encoding="utf-8")
+        texte_manifeste = json.dumps(manifeste, ensure_ascii=False, indent=2)
+        h_man = hashlib.sha256(texte_manifeste.encode() + b"".join(icones.values())).hexdigest()[:10]
+        tete = (f'<link rel="manifest" href="./manifest.webmanifest?v={h_man}">'
+                f'<meta name="theme-color" content="{o["couleur"]}">'
+                f'<link rel="icon" href="./icon-192.png?v={h_man}">')
+        html = src.replace("</head>", tete + "</head>", 1)
+        i = html.rfind("</body>")
+        corps = INSCRIPTION.replace("__COULEUR__", o["couleur"]).replace("__NOM__", o["nom"])
+        html = html[:i] + corps + html[i:] if i >= 0 else html + corps
+        # L'empreinte couvre tout ce qui est publié : une icône ou un manifeste changé suffit à renouveler le cache.
+        empreinte = hashlib.sha256(html.encode() + texte_manifeste.encode() + b"".join(icones.values()) + SW.encode()).hexdigest()[:12]
+        (d / "index.html").write_text(html, encoding="utf-8")
+        (d / "manifest.webmanifest").write_text(texte_manifeste, encoding="utf-8")
+        for nom, octets in icones.items():
+            (d / nom).write_bytes(octets)
+        (d / "sw.js").write_text(SW.replace("__NOM__", o["nom"]).replace("__VERSION__", version)
+                                 .replace("__EMPREINTE__", empreinte).replace("__ID__", outil), encoding="utf-8")
         print(f"{o['nom']} {version} ({empreinte}) -> dist/{outil}/")
     shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
     shutil.copy(ROOT / "site" / "_headers", DIST / "_headers")

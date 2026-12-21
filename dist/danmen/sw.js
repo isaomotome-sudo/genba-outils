@@ -1,5 +1,5 @@
-// Service worker de DANMEN 1.5.4 (empreinte 2af1bcdf4021)
-const CACHE = 'danmen-2af1bcdf4021';
+// Service worker de DANMEN 1.5.4 (empreinte 4f52b1c5bf2a)
+const CACHE = 'danmen-4f52b1c5bf2a';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -22,5 +22,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('./')));
     return;
   }
-  e.respondWith(caches.match(req).then(r => r || fetch(req)));
+  // Le reste (manifeste, icônes) : réseau d'abord, cache si hors ligne.
+  e.respondWith(fetch(req).then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); return r; })
+    .catch(() => caches.match(req, { ignoreSearch: true })));
 });
