@@ -63,10 +63,13 @@ INSCRIPTION = """
 (function(){
   if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && location.hostname !== 'localhost')) return;
   var avaitControleur = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('./sw.js').then(function(reg){
-    setInterval(function(){ reg.update(); }, 30 * 60 * 1000);
-    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') reg.update(); });
-  });
+  function inscrire(essai){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      setInterval(function(){ reg.update(); }, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') reg.update(); });
+    }).catch(function(){ if (essai < 5) setTimeout(function(){ inscrire(essai + 1); }, 15000 * essai); });
+  }
+  inscrire(1);
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if (!avaitControleur) { avaitControleur = true; return; }
     if (document.getElementById('genba-maj')) return;
