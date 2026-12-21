@@ -1,0 +1,30 @@
+{
+  "id": "/danmen/",
+  "name": "DANMEN",
+  "short_name": "DANMEN",
+  "description": "Coupes de l'existant et détails d'exécution",
+  "lang": "fr",
+  "start_url": "/danmen/",
+  "scope": "/danmen/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#304C78",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
