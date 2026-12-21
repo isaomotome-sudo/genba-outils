@@ -134,9 +134,9 @@ def construire():
         (d / "icon-512.png").write_bytes(icone_png(outil, 512))
         (d / "icon-maskable-512.png").write_bytes(icone_png(outil, 512, True))
         manifeste = {
-            "id": f"/{outil}/", "name": o["nom"], "short_name": o["nom"],
+            "id": "./", "name": o["nom"], "short_name": o["nom"],
             "description": o["description"], "lang": "fr",
-            "start_url": f"/{outil}/", "scope": f"/{outil}/", "display": "standalone",
+            "start_url": "./", "scope": "./", "display": "standalone",
             "background_color": o["papier"], "theme_color": o["couleur"],
             "icons": [
                 {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -148,6 +148,7 @@ def construire():
         print(f"{o['nom']} {version} ({empreinte}) -> dist/{outil}/")
     shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
     shutil.copy(ROOT / "site" / "_headers", DIST / "_headers")
+    (DIST / ".nojekyll").write_text("")
 
 
 if __name__ == "__main__":
