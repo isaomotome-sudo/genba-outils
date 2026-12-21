@@ -134,7 +134,7 @@ def construire():
         (d / "icon-512.png").write_bytes(icone_png(outil, 512))
         (d / "icon-maskable-512.png").write_bytes(icone_png(outil, 512, True))
         manifeste = {
-            "id": "./", "name": o["nom"], "short_name": o["nom"],
+            "id": f"genba-{outil}", "name": o["nom"], "short_name": o["nom"],
             "description": o["description"], "lang": "fr",
             "start_url": "./", "scope": "./", "display": "standalone",
             "background_color": o["papier"], "theme_color": o["couleur"],
