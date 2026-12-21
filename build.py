@@ -24,7 +24,8 @@ OUTILS = {
         "description": "Coupes de l'existant et détails d'exécution",
         "couleur": "#304C78",
         "papier": "#F6F3EC",
-        "logo": '<defs><clipPath id="dmT"><path d="M7 9H57V21H38V55H26V21H7Z"/></clipPath></defs><g clip-path="url(#dmT)" stroke="currentColor" stroke-width="2" fill="none"><path d="M-10 30L30 -10M-4 36L36 -4M2 42L42 2M8 48L48 8M14 54L54 14M20 60L60 20M26 66L66 26M32 72L72 32M38 78L78 38"/></g><path d="M7 9H57V21H38V55H26V21H7Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"/>',
+        "logo": '<defs><clipPath id="lgh"><rect x="180" y="196" width="282" height="358"/></clipPath></defs><rect x="520" y="424" width="130" height="168" fill="#d07652"/><g fill="currentColor"><rect x="120" y="35" width="28" height="920"/><rect x="824" y="35" width="26" height="920"/><rect x="33" y="128" width="905" height="30"/><rect x="33" y="836" width="905" height="28"/><rect x="492" y="143" width="28" height="707"/><rect x="506" y="396" width="331" height="28"/><rect x="134" y="592" width="703" height="28"/><rect x="650" y="410" width="28" height="196"/></g><path clip-path="url(#lgh)" fill="none" stroke="currentColor" stroke-width="15.5" d="M180 214L198 196M180 276L260 196M180 338L322 196M180 400L384 196M180 462L446 196M180 524L462 242M212 554L462 304M274 554L462 366M336 554L462 428M398 554L462 490"/>',
+        "vue": "28 30 915 930",
     },
 }
 
@@ -95,12 +96,13 @@ def icone_png(outil, taille, masquable=False):
     o = OUTILS[outil]
     if masquable:
         fond = f'<rect width="64" height="64" fill="{o["couleur"]}"/>'
-        echelle, marge = 0.52, 15.36
+        cote = 33
     else:
         fond = f'<rect x="1" y="1" width="62" height="62" rx="11" fill="{o["couleur"]}"/>'
-        echelle, marge = 0.7, 9.6
+        cote = 44.8
+    m = (64 - cote) / 2
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="{taille}" height="{taille}" color="{o["papier"]}">'
-           f'{fond}<g transform="translate({marge} {marge}) scale({echelle})">{o["logo"]}</g></svg>')
+           f'{fond}<svg x="{m}" y="{m}" width="{cote}" height="{cote}" viewBox="{o.get("vue", "0 0 64 64")}">{o["logo"]}</svg></svg>')
     return cairosvg.svg2png(bytestring=svg.encode())
 
 

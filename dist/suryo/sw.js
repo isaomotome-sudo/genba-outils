@@ -1,5 +1,5 @@
-// Service worker de SŪRYŌ 1.9.7 (empreinte ca7b0191adad)
-const CACHE = 'suryo-ca7b0191adad';
+// Service worker de SŪRYŌ 2.0.0 (empreinte 60cc2a8467d1)
+const CACHE = 'suryo-60cc2a8467d1';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
