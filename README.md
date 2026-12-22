@@ -20,4 +20,4 @@ Liaison directe à SharePoint (facultative) : `graph.js` présente un dossier Sh
 ### REPÈRE
 REPÈRE dessine le plan d'installation de chantier. Ce dépôt est public : `apps/repere.html` ne porte ni plan, ni nom de chantier ; chacun importe ses fonds, qui restent dans le dossier de travail choisi au premier lancement. La page pèse près de 30 Mo, donc elle s'ouvre depuis le cache et se met à jour en arrière-plan (`cache_d_abord` dans `build.py`).
 
-`bureau/repere/` contient l'application Windows (Electron et installateur NSIS) ; l'installateur compilé se trouve dans les versions publiées (Releases). Il ne se met pas à jour seul.
+`bureau/repere/` contient l'application Windows (Electron et installateur NSIS) ; l'installateur compilé dépasse la taille admise par git et se joint à une version publiée (Releases). Il ne se met pas à jour seul.
