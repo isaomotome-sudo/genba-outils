@@ -30,9 +30,9 @@ OUTILS = {
     "todoke": {
         "nom": "TODOKE",
         "description": "Les papiers du chantier, remplis d'avance et prêts à signer",
-        "couleur": "#5A3A6E",
+        "couleur": "#C8381F",
         "papier": "#F6F3EC",
-        "logo": '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 12V55M6 12H58V52H6z"/><path d="M39 21H51M39 28H51"/></g><rect x="41" y="35" width="10" height="10" fill="#D6402B"/><path d="M9.5 20.6L14.6 15.5M9.5 27.0L21.0 15.5M9.5 33.4L27.4 15.5M9.5 39.8L28.5 20.8M9.5 46.2L28.5 27.2M13.6 48.5L28.5 33.6M20.0 48.5L28.5 40.0M26.4 48.5L28.5 46.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt"/>',
+        "logo": '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 12V55M6 12H58V52H6z"/><path d="M39 21H51M39 28H51"/></g><rect x="41" y="35" width="10" height="10" fill="#242C2B"/><path d="M9.5 20.6L14.6 15.5M9.5 27.0L21.0 15.5M9.5 33.4L27.4 15.5M9.5 39.8L28.5 20.8M9.5 46.2L28.5 27.2M13.6 48.5L28.5 33.6M20.0 48.5L28.5 40.0M26.4 48.5L28.5 46.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt"/>',
     },
 }
 
