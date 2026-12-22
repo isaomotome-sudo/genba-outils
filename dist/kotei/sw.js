@@ -1,5 +1,5 @@
-// Service worker de KŌTEI 0.4.0 (empreinte f8e46e72a8c7)
-const CACHE = 'kotei-f8e46e72a8c7';
+// Service worker de KŌTEI 0.4.1 (empreinte 35c4dced4d47)
+const CACHE = 'kotei-35c4dced4d47';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
