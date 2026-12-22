@@ -54,6 +54,9 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
+    // Seule la page de l'outil va dans le cache : les pages voisines (mode d'emploi) ne doivent pas la remplacer.
+    const base = new URL('./', location).pathname, ici = new URL(req.url).pathname;
+    if (ici !== base && ici !== base + 'index.html') return;
     // Réseau d'abord : la dernière version publiée s'ouvre dès qu'on est en ligne.
     e.respondWith(fetch(req, { cache: 'no-store' })
       .then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put('./', copie)); return r; })
@@ -162,6 +165,9 @@ def construire():
         (d / "sw.js").write_text(SW.replace("__NOM__", o["nom"]).replace("__VERSION__", version)
                                  .replace("__EMPREINTE__", empreinte).replace("__ID__", outil), encoding="utf-8")
         print(f"{o['nom']} {version} ({empreinte}) -> dist/{outil}/")
+    for p in (ROOT / "site").iterdir():  # site/<outil>/ : page d'accueil de l'outil
+        if p.is_dir() and p.name in OUTILS:
+            shutil.copytree(p, DIST / p.name / "bienvenue")
     shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
     shutil.copy(ROOT / "site" / "_headers", DIST / "_headers")
     (DIST / ".nojekyll").write_text("")

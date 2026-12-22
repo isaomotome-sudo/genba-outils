@@ -1,5 +1,5 @@
-// Service worker de SŪRYŌ 2.0.0 (empreinte e23572514d5d)
-const CACHE = 'suryo-e23572514d5d';
+// Service worker de SŪRYŌ 2.0.0 (empreinte 782950e277e1)
+const CACHE = 'suryo-782950e277e1';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,9 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
+    // Seule la page de l'outil va dans le cache : les pages voisines (mode d'emploi) ne doivent pas la remplacer.
+    const base = new URL('./', location).pathname, ici = new URL(req.url).pathname;
+    if (ici !== base && ici !== base + 'index.html') return;
     // Réseau d'abord : la dernière version publiée s'ouvre dès qu'on est en ligne.
     e.respondWith(fetch(req, { cache: 'no-store' })
       .then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put('./', copie)); return r; })
