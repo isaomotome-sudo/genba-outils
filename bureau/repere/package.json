@@ -1,0 +1,37 @@
+{
+ "name": "build",
+ "private": true,
+ "build": {
+  "appId": "fr.genba.repere",
+  "productName": "REPERE",
+  "copyright": "Antoine V. Böhm",
+  "electronVersion": "45.7.0",
+  "directories": {
+   "app": "app",
+   "buildResources": ".",
+   "output": "dist"
+  },
+  "files": [
+   "**/*"
+  ],
+  "asar": true,
+  "electronLanguages": [
+   "fr",
+   "en-US"
+  ],
+  "npmRebuild": false,
+  "win": {
+   "target": [
+    {
+     "target": "dir",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "icon.ico",
+   "executableName": "REPERE"
+  },
+  "publish": null
+ }
+}

@@ -3,3 +3,8 @@ __pycache__/
 # TODOKE : jamais de trousse ni de document signé dans ce dépôt public
 *rousse*.json
 *.pdf
+bureau/repere/app/repere.html
+bureau/repere/dist/
+bureau/repere/plugins/
+node_modules/
+*.exe
