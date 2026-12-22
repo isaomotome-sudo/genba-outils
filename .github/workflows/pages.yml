@@ -15,12 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+      url: ${{ steps.deploiement.outputs.page_url || steps.reprise.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # GitHub ne voit pas toujours tout de suite le paquet qu'il vient de recevoir : on laisse passer un instant, puis on essaie deux fois.
+      - run: sleep 15
       - id: deploiement
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploiement.outcome == 'failure'
+        run: sleep 45
+      - id: reprise
+        if: steps.deploiement.outcome == 'failure'
         uses: actions/deploy-pages@v4
