@@ -1,6 +1,6 @@
-# Genba — SŪRYŌ, DANMEN, TODOKE et REPÈRE
+# Genba — SŪRYŌ, DANMEN, TODOKE, REPÈRE et KŌTEI
 
-Quatre outils de chantier d'Antoine, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, joignable depuis le poste de travail Legendre) et par Cloudflare Pages (https://genba-outils.pages.dev/, bloqué chez Legendre) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
+Cinq outils de chantier d'Antoine, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, joignable depuis le poste de travail Legendre) et par Cloudflare Pages (https://genba-outils.pages.dev/, bloqué chez Legendre) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
 
 `apps/` tient les sources telles que livrées (un fichier HTML par outil). `dist/` est ce que Cloudflare publie ; on le refait par `python3 build.py` (Python 3 et `cairosvg` pour les icônes). Le script ajoute à chaque outil son manifeste, ses icônes et son service worker, sans toucher au reste du fichier.
 
@@ -21,3 +21,8 @@ Liaison directe à SharePoint (facultative) : `graph.js` présente un dossier Sh
 REPÈRE dessine le plan d'installation de chantier. Ce dépôt est public : `apps/repere.html` ne porte ni plan, ni nom de chantier ; chacun importe ses fonds, qui restent dans le dossier de travail choisi au premier lancement. La page pèse près de 30 Mo, donc elle s'ouvre depuis le cache et se met à jour en arrière-plan (`cache_d_abord` dans `build.py`).
 
 `bureau/repere/` contient l'application Windows (Electron et installateur NSIS) ; l'installateur compilé dépasse la taille admise par git et se joint à une version publiée (Releases). Il ne se met pas à jour seul.
+
+### KŌTEI
+KŌTEI (工程) dit, pièce par pièce, qui doit entrer, dans quel ordre et quel jour. Trois lectures des mêmes données : le trajet des équipes, qui entre, ce qu'il reste. Rien ne se déplace sans la personne qui saisit : l'outil signale et propose.
+
+La page publique ne contient qu'un exemple neutre. Le chantier (pièces, plans, gammes) tient dans un fichier `.json` à garder hors de ce dépôt. Le dossier commun reçoit `_kotei/chantier.json` et `_kotei/journal/`, un journal par poste ; chaque poste n'écrit que le sien, la saisie la plus récente l'emporte, et deux saisies contradictoires faites sans se voir sont signalées. Sans accès au dossier (téléphone), les saisies se transmettent par fichier. Lettres : IBM Plex (OFL), 工程 d'après Noto Sans JP (OFL).

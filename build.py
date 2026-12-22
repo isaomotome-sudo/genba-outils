@@ -51,6 +51,14 @@ OUTILS = {
         # Page de près de 30 Mo : elle s'ouvre depuis le cache, et la nouvelle version se charge en arrière-plan.
         "cache_d_abord": True,
     },
+    "kotei": {
+        "nom": "KŌTEI",
+        "description": "Qui entre, dans quelle pièce, et quel jour",
+        "couleur": "#5E3A73",
+        "papier": "#FFFFFF",
+        "logo": '<path d="M1 3h28M1 27h28" stroke="currentColor" stroke-width="2.2"/><path d="M2 8h11v4H2zM9 13h11v4H9zM17 18h11v4H17z" fill="currentColor"/>',
+        "vue": "0 0 30 30",
+    },
 }
 
 SW = """// Service worker de __NOM__ __VERSION__ (empreinte __EMPREINTE__)

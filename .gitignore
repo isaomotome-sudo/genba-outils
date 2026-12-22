@@ -8,3 +8,6 @@ bureau/repere/dist/
 bureau/repere/plugins/
 node_modules/
 *.exe
+
+# KŌTEI : jamais de fichier de chantier dans ce dépôt public
+*[Kk][Oo][Tt][Ee][Ii]*.json
