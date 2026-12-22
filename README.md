@@ -14,3 +14,5 @@ TODOKE (届) remplit les papiers du chantier. Ce dépôt est public : la page n'
 
 ### TODOKE à plusieurs
 Le dossier commun se choisit dans l'application (serveur ou SharePoint synchronisé). `_commun/` y contient la trousse, un fichier par pièce (`registre/`) et un journal par poste (`reglages/`, `presences/AAAA-Snn/`). Chaque poste n'écrit que son journal ; l'état se recompose à la lecture, la saisie la plus récente l'emporte, et deux saisies faites sans se voir sont signalées. Pictogrammes : Material Design Icons (Apache 2.0) et dessins propres. Lettres : Anton, Barlow, IBM Plex Mono (OFL).
+
+Liaison directe à SharePoint (facultative) : `graph.js` présente un dossier SharePoint avec la même interface qu'un dossier local. Connexion OAuth 2.0 avec PKCE (application monopage, sans secret), droit délégué `Files.ReadWrite.All` : l'application n'a jamais plus de droits que la personne connectée. L'identifiant de l'application, l'annuaire et le lien du dossier se saisissent dans TODOKE et ne figurent pas dans ce dépôt.
