@@ -1,5 +1,5 @@
-// Service worker de TODOKE 0.10.1 (empreinte 1eb9e03b20c2)
-const CACHE = 'todoke-1eb9e03b20c2';
+// Service worker de TODOKE 0.11.0 (empreinte e1bbd4cf7acf)
+const CACHE = 'todoke-e1bbd4cf7acf';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
