@@ -1,0 +1,28 @@
+// Service worker de TODOKE 0.2.0 (empreinte 1fb530a15c8e)
+const CACHE = 'todoke-1fb530a15c8e';
+const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(COQUILLE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(cles => Promise.all(cles.filter(k => k.startsWith('todoke-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    // Réseau d'abord : la dernière version publiée s'ouvre dès qu'on est en ligne.
+    e.respondWith(fetch(req, { cache: 'no-store' })
+      .then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put('./', copie)); return r; })
+      .catch(() => caches.match('./')));
+    return;
+  }
+  // Le reste (manifeste, icônes) : réseau d'abord, cache si hors ligne.
+  e.respondWith(fetch(req).then(r => { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); return r; })
+    .catch(() => caches.match(req, { ignoreSearch: true })));
+});

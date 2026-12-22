@@ -27,6 +27,13 @@ OUTILS = {
         "logo": '<defs><clipPath id="lgh"><rect x="180" y="196" width="282" height="358"/></clipPath></defs><rect x="520" y="424" width="130" height="168" fill="#d07652"/><g fill="currentColor"><rect x="120" y="35" width="28" height="920"/><rect x="824" y="35" width="26" height="920"/><rect x="33" y="128" width="905" height="30"/><rect x="33" y="836" width="905" height="28"/><rect x="492" y="143" width="28" height="707"/><rect x="506" y="396" width="331" height="28"/><rect x="134" y="592" width="703" height="28"/><rect x="650" y="410" width="28" height="196"/></g><path clip-path="url(#lgh)" fill="none" stroke="currentColor" stroke-width="15.5" d="M180 214L198 196M180 276L260 196M180 338L322 196M180 400L384 196M180 462L446 196M180 524L462 242M212 554L462 304M274 554L462 366M336 554L462 428M398 554L462 490"/>',
         "vue": "28 30 915 930",
     },
+    "todoke": {
+        "nom": "TODOKE",
+        "description": "Les papiers du chantier, remplis d'avance et prêts à signer",
+        "couleur": "#5A3A6E",
+        "papier": "#FFFFFF",
+        "logo": '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M10 7h31l13 13v37H10z"/><path d="M41 7v13h13M19 22h13M19 31h26"/></g><rect x="19" y="39" width="11" height="11" fill="#D6402B"/><path stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M38 50l9-9M44 50l3-3"/>',
+    },
 }
 
 SW = """// Service worker de __NOM__ __VERSION__ (empreinte __EMPREINTE__)
