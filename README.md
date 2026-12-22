@@ -1,6 +1,6 @@
-# Genba — SŪRYŌ, DANMEN, TODOKE, REPÈRE et KŌTEI
+# Genba — SŪRYŌ, DANMEN, TODOKE, REPÈRE, KŌTEI et TEHAI
 
-Cinq outils de chantier d'Antoine, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, joignable depuis le poste de travail Legendre) et par Cloudflare Pages (https://genba-outils.pages.dev/, bloqué chez Legendre) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
+Six outils de chantier d'Antoine, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, joignable depuis le poste de travail Legendre) et par Cloudflare Pages (https://genba-outils.pages.dev/, bloqué chez Legendre) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
 
 `apps/` tient les sources telles que livrées (un fichier HTML par outil). `dist/` est ce que Cloudflare publie ; on le refait par `python3 build.py` (Python 3 et `cairosvg` pour les icônes). Le script ajoute à chaque outil son manifeste, ses icônes et son service worker, sans toucher au reste du fichier.
 
@@ -29,5 +29,10 @@ La page publique ne contient qu'un exemple neutre. Le chantier (pièces, plans, 
 
 L’impression (menu « Imprimer ») sort en A4 ou A3 l’ordre des travaux sur le plan de chaque niveau, les trois lectures et un programme par équipe. Un commentaire libre par corps d’état et par niveau (clé `m/<niveau>/<métier>`) s’affiche et s’imprime.
 
+### TEHAI
+TEHAI (手配) suit les commandes sur le plan. Un objet (porte, fenêtre, bardage) se compose d'éléments que l'on divise à volonté ; chaque pastille porte l'état de chacun : à commander, commandé, livré, posé. Trois lectures : le plan, le casier par niveau, les commandes par fournisseur et par semaine. La date limite de commande est le jour de pose moins le délai.
+
+La page publique ne contient qu'un exemple inventé ; le chantier tient dans un fichier `.json` à garder hors de ce dépôt. Le dossier commun reçoit `_tehai/`, avec la même règle que KŌTEI : un journal par poste. `site/tehai/` est la page d'installation. Lettres : IBM Plex (OFL), 手配 d'après Noto Sans JP (OFL).
+
 ### Page d’accueil
-`site/index.html` présente les cinq outils (pourquoi, pour qui, comment, limites) ; ses captures sont dans `site/vitrine/` et dans les pages d’installation. Elles montrent toujours des données inventées.
+`site/index.html` présente les six outils (pourquoi, pour qui, comment, limites) ; ses captures sont dans `site/vitrine/` et dans les pages d’installation. Elles montrent toujours des données inventées.

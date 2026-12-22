@@ -59,6 +59,14 @@ OUTILS = {
         "logo": '<path d="M1 3h28M1 27h28" stroke="currentColor" stroke-width="2.2"/><path d="M2 8h11v4H2zM9 13h11v4H9zM17 18h11v4H17z" fill="currentColor"/>',
         "vue": "0 0 30 30",
     },
+    "tehai": {
+        "nom": "TEHAI",
+        "description": "Ce qu'il faut commander, où, et avant quand",
+        "couleur": "#242C2B",
+        "papier": "#FFFFFF",
+        "logo": '<circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 2A13 13 0 0 1 26.3 21.5L18.5 17A4 4 0 0 0 15 11Z" fill="currentColor"/><circle cx="15" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+        "vue": "0 0 30 30",
+    },
 }
 
 SW = """// Service worker de __NOM__ __VERSION__ (empreinte __EMPREINTE__)
