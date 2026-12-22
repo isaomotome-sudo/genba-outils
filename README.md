@@ -11,3 +11,6 @@ Réglage Cloudflare Pages : aucune commande de build, répertoire de sortie `dis
 Les données ne quittent pas le poste : SŪRYŌ écrit dans le dossier de travail choisi au premier lancement, ou dans la copie du navigateur.
 
 TODOKE (届) remplit les papiers du chantier. Ce dépôt est public : la page n'y porte ni formulaire, ni logo, ni nom d'entreprise. Tout cela tient dans une « trousse » (.json) que l'on ouvre dans l'application, et qu'il ne faut jamais déposer ici, pas plus que les documents signés.
+
+### TODOKE à plusieurs
+Le dossier commun se choisit dans l'application (serveur ou SharePoint synchronisé). `_commun/` y contient la trousse, un fichier par pièce (`registre/`) et un journal par poste (`reglages/`, `presences/AAAA-Snn/`). Chaque poste n'écrit que son journal ; l'état se recompose à la lecture, la saisie la plus récente l'emporte, et deux saisies faites sans se voir sont signalées. Pictogrammes : Material Design Icons (Apache 2.0) et dessins propres. Lettres : Anton, Barlow, IBM Plex Mono (OFL).
