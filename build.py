@@ -213,6 +213,7 @@ def construire():
     for p in (ROOT / "site").iterdir():  # site/<outil>/ : page d'accueil de l'outil
         if p.is_dir() and p.name in OUTILS:
             shutil.copytree(p, DIST / p.name / "bienvenue")
+    shutil.copytree(ROOT / "site" / "vitrine", DIST / "vitrine")  # captures de la page qui présente les outils
     shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
     shutil.copy(ROOT / "site" / "_headers", DIST / "_headers")
     (DIST / ".nojekyll").write_text("")

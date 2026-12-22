@@ -26,3 +26,8 @@ REPÈRE dessine le plan d'installation de chantier. Ce dépôt est public : `app
 KŌTEI (工程) dit, pièce par pièce, qui doit entrer, dans quel ordre et quel jour. Trois lectures des mêmes données : le trajet des équipes, qui entre, ce qu'il reste. Rien ne se déplace sans la personne qui saisit : l'outil signale et propose.
 
 La page publique ne contient qu'un exemple neutre. Le chantier (pièces, plans, gammes) tient dans un fichier `.json` à garder hors de ce dépôt. Le dossier commun reçoit `_kotei/chantier.json` et `_kotei/journal/`, un journal par poste ; chaque poste n'écrit que le sien, la saisie la plus récente l'emporte, et deux saisies contradictoires faites sans se voir sont signalées. Sans accès au dossier (téléphone), les saisies se transmettent par fichier. `site/kotei/` est la page d'installation et de présentation, publiée sous `kotei/bienvenue/` ; ses images montrent l'exemple neutre. Lettres : IBM Plex (OFL), 工程 d'après Noto Sans JP (OFL).
+
+L’impression (menu « Imprimer ») sort en A4 ou A3 l’ordre des travaux sur le plan de chaque niveau, les trois lectures et un programme par équipe. Un commentaire libre par corps d’état et par niveau (clé `m/<niveau>/<métier>`) s’affiche et s’imprime.
+
+### Page d’accueil
+`site/index.html` présente les cinq outils (pourquoi, pour qui, comment, limites) ; ses captures sont dans `site/vitrine/` et dans les pages d’installation. Elles montrent toujours des données inventées.
