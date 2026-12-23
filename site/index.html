@@ -69,5 +69,7 @@ addEventListener('scroll',lit,{passive:true});addEventListener('touchstart',func
 F.addEventListener('click',function(e){var l=e.target.closest('a[href^="#"]'),i=l?L.findIndex(function(p){return p.dataset.n===l.hash.slice(1)}):-1;if(i<0)return;e.preventDefault();history.replaceState(null,'',l.hash);saute((i+1)*U);if(k!==i+1)va(i+1)});
 addEventListener('keydown',function(e){var d={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||e.target.closest('a,button')&&e.key===' '||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '&&e.shiftKey)d=-1;var n=k+d;if(scrollY/U>L.length+.02||n<0||n>L.length)return;e.preventDefault();if(vol&&vol.i!==k)return;saute(n*U);va(n)});
 function pret(){mes();k=Math.max(0,Math.min(L.length,Math.round(scrollY/U)));V=Q[k].slice();vol=null;pose();if(k){B.style.backgroundColor=N.style.backgroundColor=L[k-1].dataset.c;B.classList.add('parti')}ouvre(k);net(k);menu()}
+function ancre(){var i=L.findIndex(function(p){return p.dataset.n===location.hash.slice(1)});if(i<0)return;U=B.offsetHeight;saute((i+1)*U);pret()}
+addEventListener('load',function(){ancre();setTimeout(function(){if(scrollY<U*L.length)ancre()},60)},{once:true});addEventListener('hashchange',ancre);
 addEventListener('resize',function(){if(innerWidth!==w||w>820)pret()});pret()})();
 </script></body></html>
