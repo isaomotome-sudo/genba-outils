@@ -1,5 +1,5 @@
-// Service worker de DANMEN 1.5.5 (empreinte f7e98917a25f)
-const CACHE = 'danmen-f7e98917a25f';
+// Service worker de DANMEN 1.6.0 (empreinte c7b4fe6af6a8)
+const CACHE = 'danmen-c7b4fe6af6a8';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

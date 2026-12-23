@@ -1546,7 +1546,7 @@ RET114.geste=function(tenu){const s=$('stage');if(!this.v0){const a=(s.getAttrib
 window.addEventListener('pointerup',()=>{if(RET114.v0){clearTimeout(RET114.t);RET114.t=setTimeout(()=>render(),30)}},true);
 RET114.fin=function(){clearTimeout(this.t);if(!this.v0)return;this.v0=null;$('stage').style.transform=''};
 RET114.pose=function(){const v=this.v0,e=this.boite.width/view.w;$('stage').style.transform=`translate(${(v[0]-view.x)*e}px,${(v[1]-view.y)*e}px) scale(${v[2]/view.w})`};
-window.RET114=RET114;
+window.RET114=RET114;window.main115=()=>main115;
 function render(){const reel=$('stage'),ancien=RET114.on&&!exporting026?[...reel.children].find(n=>n.id==='itemGroup'):null;let stage=reel;
  if(ancien){for(const n of [...reel.childNodes])if(n!==ancien)n.remove();stage=document.createDocumentFragment()}else stage.replaceChildren();const defs=svg('defs',{},stage);for(const l of layers){let marker=svg('marker',{id:'arrow-'+l.id,markerWidth:8,markerHeight:8,refX:7,refY:3,orient:'auto',markerUnits:'strokeWidth'},defs);svg('path',{d:'M 0 0 L 7 3 L 0 6 z',fill:l.color},marker)}for(const [id,meta] of Object.entries(PATH_META)){if(!meta.arrow)continue;let marker=svg('marker',{id:'arrow-'+id,markerWidth:8,markerHeight:8,refX:7,refY:3,orient:'auto',markerUnits:'strokeWidth'},defs);svg('path',{d:'M 0 0 L 7 3 L 0 6 z',fill:meta.color},marker)}
  svg('rect',{x:0,y:0,width:W,height:H,fill:'#FCFCF9'},stage);
@@ -2821,6 +2821,98 @@ function installInterface028(){updateSheetPreview=exactPreview028;
   globalThis.RepereModel029={phases,initialize,capture,select,detach,share,resize};
 })();
 
+/* LA MAIN · un seul poste modifie un projet du dossier commun, les autres lisent.
+   Chaque poste n'écrit que son propre fichier, _main/<poste>.json : OneDrive ne peut donc pas y créer de copie en conflit.
+   A la main, parmi les postes vus depuis moins de VIE, celui qui l'a prise le premier. Avant toute écriture on vérifie deux choses :
+   la main est bien à nous, et le fichier du dossier est bien celui que l'on connaît. Sinon rien n'est écrasé : notre version est gardée à part. */
+window.LaMain=(function(){'use strict';
+const BAT=60e3,GUET=15e3,VIE=8*60e3,OISIF=10*60e3;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let POSTE=ls('genba-poste');if(!/^[a-z0-9]{8,20}$/.test(POSTE||'')){POSTE=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,16);ls('genba-poste',POSTE)}
+const nom=()=>(ls('genba-nom')||'').trim(),h=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',' h ');
+const quand=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?h(t):d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+h(t)};
+async function empreinte(t){const b=typeof t==='string'?new TextEncoder().encode(t):new Uint8Array(await t.arrayBuffer());return[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function fichier(dir,chemin,creer){const p=chemin.split('/');for(const n of p.slice(0,-1))dir=await dir.getDirectoryHandle(n,{create:!!creer});return dir.getFileHandle(p.at(-1),{create:!!creer})}
+const CSS=`#la-main{position:fixed;z-index:880;font:500 12.5px/1.35 var(--mn-f,"Atkinson Next","IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif);color:var(--mn-e,#1e2326);max-width:min(440px,calc(100vw - 24px))}
+#la-main button,#la-main input{font:inherit;color:inherit}#la-main .mn-p{display:flex;align-items:center;gap:7px;border:0;background:none;padding:4px 8px;cursor:pointer;white-space:nowrap}
+#la-main .mn-p:hover{text-decoration:underline;text-underline-offset:3px}#la-main .mn-p i{width:8px;height:8px;border-radius:50%;background:var(--mn-c,#3a8f5c);flex:none}#la-main.lit .mn-p i{background:#c23e32}#la-main.lit .mn-p{font-weight:700}
+#la-main .mn-c{position:absolute;bottom:calc(100% + 8px);width:min(400px,calc(100vw - 24px));background:var(--mn-b,#fff);border:1.5px solid var(--mn-e,#1e2326);padding:14px 16px;box-shadow:0 6px 22px #0002;font-size:14px;line-height:1.45}
+#la-main .mn-c p{margin:0 0 10px;color:inherit;font-size:inherit}#la-main .mn-c p:last-child{margin:0}#la-main .mn-c b{font-weight:700}#la-main .mn-a{display:flex;flex-wrap:wrap;gap:8px}
+#la-main .mn-a button{border:1.5px solid var(--mn-e,#1e2326);background:none;padding:7px 12px;cursor:pointer;min-height:36px}#la-main .mn-a button.f{background:var(--mn-e,#1e2326);color:var(--mn-b,#fff)}#la-main button:focus-visible,#la-main input:focus-visible{outline:3px solid var(--mn-c,#3a8f5c);outline-offset:2px}
+#la-main input{width:100%;box-sizing:border-box;border:1.5px solid var(--mn-e,#1e2326);background:var(--mn-b,#fff);padding:8px 10px;margin:0 0 10px;font-size:15px}@media print{#la-main{display:none!important}}`;
+const vivant=(f,t)=>f&&f.tient&&t-Date.parse(f.vu)<VIE;
+const tenant=(L,t)=>L.filter(f=>vivant(f,t)).sort((a,b)=>a.depuis<b.depuis?-1:a.depuis>b.depuis?1:a.poste<b.poste?-1:1)[0]||null;
+
+function creer(o){
+ /* o : outil, cle, dir, recharger(), vider(), aPart() → chemin, place (CSS) */
+ const M={tient:false,autre:null,pret:false},connu=new Map();let L=[],etat={},depuis=null,demande=null,act=Date.now(),moiVu=0,charge={},carte=null,file=Promise.resolve(),timers=[],verrou=null,ferme=false,onglet=false,garde='',refus='',touche=false,vidange=false,neuf=false,resteLa=false;
+ const temps=()=>new Date().toISOString();
+ const enFile=f=>vidange?Promise.resolve().then(f):(file=file.catch(()=>{}).then(f));
+ async function lire(){const l=[];let d;try{d=await o.dir.getDirectoryHandle('_main')}catch(e){if(e.name==='NotFoundError')return[];throw e}
+  for await(const e of d.values()){if(e.kind!=='file'||!/^[a-z0-9]+\.json$/.test(e.name))continue;try{const f=JSON.parse(await(await e.getFile()).text());if(f&&f.poste&&e.name===f.poste+'.json')l.push(f)}catch(x){/* en cours de synchronisation : relu au prochain tour */}}return l}
+ async function ecrire(){const w=await(await fichier(o.dir,'_main/'+POSTE+'.json',true)).createWritable();moiVu=Date.now();
+  try{await w.write(JSON.stringify({v:1,poste:POSTE,nom:nom(),tient:M.tient,depuis,vu:temps(),act:new Date(act).toISOString(),demande,etat}));await w.close()}catch(e){try{await w.abort()}catch(x){}throw e}}
+ const autres=()=>L.filter(f=>f.poste!==POSTE),chef=()=>tenant(autres(),Date.now());
+ /* le dernier état écrit par un poste, tel que lui-même l'annonce : tant que le dossier ne le montre pas, la synchronisation n'est pas finie */
+ const dernier=()=>autres().filter(f=>f.etat&&f.etat._).sort((a,b)=>(b.etat?._||'')<(a.etat?._||'')?-1:1)[0]||null;
+ async function arrive(){const d=dernier();if(!d||(etat._||'')>=(d.etat._||''))return true;for(const k in d.etat){if(k==='_')continue;let e=null;try{e=await empreinte(await(await fichier(o.dir,k)).getFile())}catch(x){}if(e!==d.etat[k])return false}return true}
+ async function prendre(force,reprise){L=await lire();const c=chef();if(c){M.autre=c;return false}if(!force&&!await arrive()){refus='attente';return false}refus='';const d=dernier();if(d&&(etat._||'')<(d.etat._||''))etat={...d.etat};M.tient=true;M.autre=null;depuis=reprise||temps();demande=null;act=Date.now();await ecrire();return true}
+ M.ouvrir=async()=>{css();if(navigator.locks){await new Promise(ok=>{navigator.locks.request('la-main:'+o.outil+':'+o.cle,{ifAvailable:true},l=>{if(!l){onglet=true;ok();return}ok();return new Promise(f=>verrou=f)}).catch(()=>ok())})}
+  try{L=await lire();const moi=L.find(f=>f.poste===POSTE);if(moi&&moi.etat)etat=moi.etat;const a=chef(),mien=vivant(moi,Date.now())&&(!a||moi.depuis<a.depuis);
+   if(!onglet){if(mien){L=L.filter(f=>f===moi||!f.tient);await prendre(true,moi.depuis)}else await prendre()}
+   if(!M.tient)M.autre=chef();charge=await arrive()?{...((dernier()&&(etat._||'')<dernier().etat._?dernier().etat:etat))}:{}}catch(e){refus='panne';M.panne=e.message}
+  M.pret=true;peindre();timers=[setInterval(()=>enFile(tour),GUET)];if(!nom()){carte='nom';peindre()}};
+ async function tour(){if(ferme||onglet)return;const t=Date.now();
+  try{L=await lire();refus=refus==='panne'?'':refus;
+   if(M.tient){if(t-moiVu>=VIE){M.tient=false;await perdre();}
+    else{const c=chef();if(c&&(c.depuis<depuis||c.depuis===depuis&&c.poste<POSTE)){M.tient=false;M.autre=c;await perdre();await ecrire()}
+     else{const q=demandeur();if(q&&t-act>OISIF)await rendre();else if(t-moiVu>=BAT)await ecrire()}}}
+   else{M.autre=chef();if(demande&&!M.autre){if(await prendre()){peindre();await recharger();return}}else if(!M.autre&&refus==='attente'&&!touche&&!M.rendue){if(await prendre()){await recharger();return}}
+    if(demande&&t-moiVu>=BAT)await ecrire()}}
+  catch(e){refus='panne';M.panne=e.message}
+  try{const d=dernier();neuf=!M.tient&&!!d&&d.etat._>(charge._||'')&&await arrive()}catch(e){}peindre()}
+ const demandeur=()=>autres().filter(f=>f.demande&&!f.tient&&Date.now()-Date.parse(f.vu)<VIE).sort((a,b)=>a.demande<b.demande?-1:1)[0]||null;
+ async function recharger(){const d=dernier();charge={...(d&&(etat._||'')<d.etat._?d.etat:etat)};neuf=false;connu.clear();touche=false;resteLa=true;try{await o.recharger()}finally{if(o.surPlace)resteLa=false}}
+ async function perdre(){depuis=null;try{garde=touche||o.sale&&o.sale()?await o.aPart():''}catch(e){garde=''}touche=false;carte='perdue'}
+ async function rendre(){vidange=true;let ok;try{ok=await o.vider()}finally{vidange=false}if(!M.tient)return false;if(ok===false){refus='vider';peindre();return false}M.tient=false;M.rendue=true;depuis=null;await ecrire();L=await lire();M.autre=chef();carte=null;peindre();return true}
+ /* appelée juste avant d'écrire « chemin » ; faux : ne pas écrire */
+ M.autorise=async chemin=>{if(onglet||refus==='panne'&&!M.tient){touche=true;peindre();return false}
+  if(M.tient&&Date.now()-moiVu>=VIE){await enFile(tour)}
+  if(!M.tient&&!onglet&&!M.rendue&&!touche&&!M.autre&&refus!=='attente')try{await enFile(async()=>{L=await lire();const d=dernier();if(!chef()&&(!d||d.etat._<=(charge._||'')||d.etat._<=(etat._||'')))await prendre()})}catch(e){}
+  if(!M.tient){if(!touche){touche=true;carte='lecture'}peindre();return false}
+  if(chemin&&connu.has(chemin)){let e=null;try{e=await empreinte(await(await fichier(o.dir,chemin)).getFile())}catch(x){if(x.name!=='NotFoundError')throw x}
+   if(e!==connu.get(chemin)){M.tient=false;touche=true;await enFile(async()=>{L=await lire();M.autre=chef();await perdre();carte='doublee';await ecrire()});peindre();return false}}
+  act=Date.now();return true};
+ M.lu=async(chemin,t)=>{connu.set(chemin,await empreinte(t))};
+ M.ecrit=async(chemin,t)=>{const e=t===null?null:await empreinte(t);connu.set(chemin,e);if(e)etat[chemin]=e;else delete etat[chemin];etat._=temps();act=Date.now();clearTimeout(M._e);M._e=setTimeout(()=>{if(M.tient)enFile(ecrire).catch(()=>{})},1500)};
+ M.touche=()=>{touche=true;peindre()};
+ M.fermer=async()=>{if(ferme)return;ferme=true;timers.forEach(clearInterval);clearTimeout(M._e);if(M.tient||demande){M.tient=false;demande=null;depuis=null;try{await enFile(ecrire)}catch(e){}}if(verrou)verrou();const b=document.getElementById('la-main');if(b)b.remove()};
+ addEventListener('pagehide',()=>{if(!ferme&&!resteLa&&(M.tient||demande)&&!onglet){M.tient=false;demande=null;ecrire().catch(()=>{})}});
+ function css(){if(!document.getElementById('la-main-css')){const s=document.createElement('style');s.id='la-main-css';s.textContent=CSS;document.head.append(s)}}
+ const E=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)n==='on'?e.onclick=a.on:e.setAttribute(n,a[n]);e.append(...k.filter(x=>x!=null));return e};
+ function peindre(){if(ferme)return;let b=document.getElementById('la-main');if(!b){b=E('div',{id:'la-main',role:'status'});b.style.cssText=o.place||'left:50%;bottom:8px;transform:translateX(-50%)';document.body.append(b)}
+  if(b.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  const q=M.tient&&demandeur(),A=M.autre,qui=f=>f&&f.nom||'Un collègue',nouveau=neuf;
+  b.className=M.tient?'':'lit';
+  const txt=onglet?'Lecture : projet ouvert dans un autre onglet':refus==='panne'?'Dossier commun injoignable':M.tient?(q?qui(q)+' demande la main':'Vous avez la main'):A?'Lecture : '+qui(A)+' a la main':'Lecture seule';
+  const B=(t,f,c)=>E('button',{type:'button',on:f,...(c?{class:'f'}:{})},t),ferm=B('Fermer',()=>{carte=null;peindre()});let c=null;const v=carte||(q&&carte!=='tu'?'demande':null);
+  const dem=()=>demande?E('p',{},'Votre demande est envoyée. '+qui(A)+' la voit dès que le dossier est synchronisé ; sans réponse ni modification de sa part pendant 10 minutes, la main vous revient.'):null;
+  const bDem=()=>demande?B('Annuler ma demande',()=>enFile(async()=>{demande=null;await ecrire()}).then(peindre)):B(A?'Demander la main':'Prendre la main',()=>enFile(async()=>{M.rendue=false;if(!A||!chef()){if(await prendre()){carte=null;peindre();await recharger();return}if(refus==='attente'){carte='etat';return}}demande=temps();await ecrire();carte='etat'}).then(peindre).catch(e=>{refus='panne';M.panne=e.message;peindre()}),1);
+  if(v==='nom'){const i=E('input',{maxlength:30,value:nom(),'aria-label':'Votre nom',autocomplete:'name',placeholder:'Prénom'});const ok=()=>{if(!i.value.trim())return i.focus();ls('genba-nom',i.value.trim());i.blur();carte=null;if(M.tient||demande)enFile(ecrire).catch(()=>{});peindre()};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ok()};c=[E('p',{},E('b',{},'Votre nom'),E('br'),'Vos collègues le verront quand vous avez la main sur ce projet.'),i,E('div',{class:'mn-a'},B('Enregistrer',ok,1),B('Plus tard',()=>{carte=null;peindre()}))]}
+  else if(v==='demande')c=[E('p',{},E('b',{},qui(q)+' demande la main.'),' Vos modifications seront enregistrées avant de la donner ; vous garderez le projet en lecture.'),E('div',{class:'mn-a'},B('Donner la main',()=>enFile(rendre),1),B('Pas maintenant',()=>{carte='tu';act=Date.now();peindre()}))];
+  else if(v==='perdue'||v==='doublee')c=[E('p',{},E('b',{},v==='doublee'?'Le projet a été enregistré par un autre poste entre-temps.':A?qui(A)+' a la main.':'La main a été libérée pendant votre absence.'),' Rien n’a été écrasé.'),garde?E('p',{},'Votre version est gardée à part : '+garde+'.'):null,E('div',{class:'mn-a'},B('Ouvrir la version du dossier',()=>{carte=null;M.rendue=false;recharger()},1),ferm)];
+  else if(v==='lecture')c=[E('p',{},E('b',{},A?qui(A)+' a la main depuis '+quand(A.depuis)+'.':'Vous lisez ce projet.'),' Ce que vous modifiez ici ne sera pas enregistré dans le dossier.'),dem(),E('div',{class:'mn-a'},bDem(),B('Garder ma version à part',()=>o.aPart().then(p=>{garde=p;carte='garde';peindre()}).catch(e=>{garde='';carte=null;M.panne=e.message;peindre()})),B('Revenir au projet',()=>{carte=null;recharger()}))];
+  else if(v==='garde')c=[E('p',{},'Votre version est gardée à part : '+garde+'.'),E('div',{class:'mn-a'},ferm)];
+  else if(v==='etat')c=onglet?[E('p',{},'Ce projet est déjà ouvert dans un autre onglet ou une autre fenêtre de cet ordinateur. Modifiez-le là-bas, ou fermez-le puis rechargez cette page.'),E('div',{class:'mn-a'},ferm)]
+   :refus==='panne'?[E('p',{},E('b',{},'Le dossier commun ne répond pas.'),' '+(M.panne||'')),E('div',{class:'mn-a'},ferm)]
+   :refus==='attente'?[E('p',{},E('b',{},'Les derniers enregistrements arrivent encore.'),' OneDrive n’a pas fini de les transmettre à cet ordinateur. Attendez, ou prenez la main sur la version déjà reçue.'),E('div',{class:'mn-a'},B('Attendre',()=>enFile(async()=>{demande=temps();await ecrire();refus='';carte=null}).then(peindre),1),B('Prendre quand même',()=>enFile(()=>prendre(true)).then(async ok=>{carte=null;peindre();if(ok)await recharger()})))]
+   :M.tient?[E('p',{},E('b',{},'Vous avez la main'),' depuis '+quand(depuis)+'. Vos collègues peuvent lire ce projet, ou vous demander la main.'),refus==='vider'?E('p',{},'Une modification n’est pas encore enregistrée ; réessayez dans un instant.'):null,E('div',{class:'mn-a'},B('Rendre la main',()=>enFile(rendre),1),B(nom()?'Changer mon nom':'Donner mon nom',()=>{carte='nom';peindre()}),ferm)]
+   :[E('p',{},E('b',{},A?qui(A)+' a la main depuis '+quand(A.depuis)+'.':'Personne n’a la main.'),A&&dernier()&&dernier().etat._?' Dernier enregistrement : '+quand(dernier().etat._)+'.':''),dem(),E('div',{class:'mn-a'},bDem(),nouveau?B('Actualiser',()=>{carte=null;recharger()}):null,ferm)];
+  b.replaceChildren(...(c?[E('div',{class:'mn-c'},...c.filter(Boolean))]:[]),E('button',{type:'button',class:'mn-p','aria-expanded':String(!!c),on:()=>{carte=carte&&carte!=='tu'?null:'etat';peindre()}},E('i'),txt+(nouveau&&!onglet?' · nouvelle version':'')));
+  const k=b.querySelector('.mn-c');if(k){const r=b.getBoundingClientRect(),w=k.offsetWidth;k.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))-r.left+'px'}}
+ M.peindre=peindre;M._tour=()=>enFile(tour);M._etat=()=>({tient:M.tient,autre:M.autre,demande,etat,refus,carte,L,garde});
+ return M}
+return{creer,poste:POSTE,nom}})();
 /* Plusieurs projets isolés dans le dossier autorisé, bibliothèque commune. */
 (() => {
   const safe=s=>String(s).replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'').slice(0,70)||'Projet';
@@ -2841,8 +2933,8 @@ function installInterface028(){updateSheetPreview=exactPreview028;
     if(catalog.format!=='repere-workspace'||catalog.version!==1||!catalog.projects?.length||catalog.projects.some(p=>!p.id||typeof p.name!=='string'||typeof p.path!=='string'||(p.path&&!/^Projets\/[\w-]+_[^/\\]+$/.test(p.path))))throw Error('Le catalogue des projets est invalide. Aucune donnée remplacée.');
     let tail=Promise.resolve();
     function change(fn){const work=tail.catch(()=>{}).then(async()=>{const latest=await json('Données/projets.json');const result=await fn(latest);await write('Données/projets.json',JSON.stringify(latest,null,2));catalog=latest;return result});tail=work;return work}
-    async function get(id){const info=catalog.projects.find(p=>p.id===id);if(!info)throw Error('Projet introuvable');let dir=root;if(info.path)for(const part of info.path.split('/'))dir=await dir.getDirectoryHandle(part,{create:true});return{info,store:await RepereFolderStorage.open(dir)}}
-    async function create(name,data){name=String(name||'').trim().slice(0,100);if(!name)throw Error('Indiquez le nom du projet');return change(async c=>{const id=crypto.randomUUID(),info={id,name,path:'Projets/'+id+'_'+safe(name)};const parent=await root.getDirectoryHandle('Projets',{create:true}),dir=await parent.getDirectoryHandle(info.path.split('/')[1],{create:true});const store=await RepereFolderStorage.open(dir);await store.saveProject(data,0);c.projects.push(info);c.active=id;return{info,store}})}
+    async function get(id){const info=catalog.projects.find(p=>p.id===id);if(!info)throw Error('Projet introuvable');let dir=root;if(info.path)for(const part of info.path.split('/'))dir=await dir.getDirectoryHandle(part,{create:true});return{info,dir,store:await RepereFolderStorage.open(dir)}}
+    async function create(name,data){name=String(name||'').trim().slice(0,100);if(!name)throw Error('Indiquez le nom du projet');return change(async c=>{const id=crypto.randomUUID(),info={id,name,path:'Projets/'+id+'_'+safe(name)};const parent=await root.getDirectoryHandle('Projets',{create:true}),dir=await parent.getDirectoryHandle(info.path.split('/')[1],{create:true});const store=await RepereFolderStorage.open(dir);await store.saveProject(data,0);c.projects.push(info);return{info,dir,store}})}
     async function objects(){
       const dir=await root.getDirectoryHandle('Objets',{create:true}),result=[],errors=[],covered=new Set(),images=[];
       for await(const [name,handle]of dir.entries()){
@@ -2873,8 +2965,8 @@ function installInterface028(){updateSheetPreview=exactPreview028;
       if(image){def={...def,image:def.id+'.png'};await write('Objets/'+def.image,image)}
       await write('Objets/'+def.id+'.repere.json',JSON.stringify(def,null,2));
     }
-    return {name:root.name,list:()=>structuredClone(catalog.projects),active:()=>catalog.active,get,create,
-      activate:id=>change(c=>{if(!c.projects.some(p=>p.id===id))throw Error('Projet introuvable');c.active=id}),
+    return {name:root.name,list:()=>structuredClone(catalog.projects),active:()=>{let a=null;try{a=localStorage.getItem('repere:actif:'+catalog.projects[0].id)}catch(e){}return catalog.projects.some(p=>p.id===a)?a:catalog.active},get,create,
+      activate:async id=>{if(!catalog.projects.some(p=>p.id===id))throw Error('Projet introuvable');try{localStorage.setItem('repere:actif:'+catalog.projects[0].id,id)}catch(e){}},
       rename:(id,name)=>change(c=>{name=String(name).trim().slice(0,100);if(!name)throw Error('Nom vide');const p=c.projects.find(p=>p.id===id);if(!p)throw Error('Projet introuvable');p.name=name}),objects,saveObject};
   }
   globalThis.RepereWorkspace={open};
@@ -2930,9 +3022,21 @@ async function folderMemory029(action, value) {
     };
   });
 }
+/* un seul poste modifie un projet, les autres lisent : voir LaMain */
+let main115=null;
+const CLE115='Données/repere.json';
+const texte115=async(dir,p)=>{const q=p.split('/');for(const n of q.slice(0,-1))dir=await dir.getDirectoryHandle(n);return(await(await dir.getFileHandle(q.at(-1))).getFile()).text()};
+async function mainPour115(c){if(main115&&main115.id===c.info.id)return main115;
+  const m=LaMain.creer({outil:'repere',cle:c.info.id,dir:c.dir,place:'left:50%;bottom:13px;transform:translateX(-50%)',surPlace:true,
+    vider:()=>window.RepereFolderHost.flush(),sale:()=>state._syncPending,
+    recharger:async()=>{state._syncPending=false;await switchProject029(c.info.id)},
+    aPart:()=>{RepereModel029.capture(state);const s=deep(state);delete s._syncPending;return c.store.exportFile(new Blob([JSON.stringify(s)],{type:'application/json'}),'Version de '+(LaMain.nom()||'ce poste')+' '+(d=>[d.getFullYear()%100,d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('')+' '+[d.getHours(),d.getMinutes()].map(x=>String(x).padStart(2,'0')).join('h'))(new Date())+'.json')}});
+  m.id=c.info.id;m.dir=c.dir;await m.ouvrir();return m}
+async function lu115(m){try{await m.lu(CLE115,await texte115(m.dir,CLE115))}catch(e){}}
+async function ecrit115(m){const t=await texte115(m.dir,CLE115),p=JSON.parse(t).project?.path;if(p)await m.ecrit(p,await texte115(m.dir,p));await m.ecrit(CLE115,t)}
 async function acceptFolder029(directory) {
   const workspace=await window.RepereWorkspace.open(directory),candidate=await workspace.get(workspace.active());
-  const saved=await candidate.store.project();
+  main115=await mainPour115(candidate);const saved=await candidate.store.project();await lu115(main115);
   folderWorkspace=workspace;folderProjectInfo=candidate.info;folderStore=candidate.store;folderRevision=remoteRevision=saved?.revision||0;
   try{await folderMemory029($('rememberFolder').checked?'put':'delete',directory)}catch{ /* Mémoire indisponible : le dossier reste utilisable. */ }
   resolveFolder(saved);
@@ -2971,8 +3075,10 @@ persistLocal = function() {
   setSaveButton030('saving');
   folderSaves = folderSaves.then(async () => {
     await selectedFolder;
+    if (main115 && !await main115.autorise(CLE115)) throw Error('vous lisez ce projet, la main est à un autre poste.');
     const result = await folderStore.saveProject(snapshot, folderRevision);
     folderRevision = remoteRevision = result.revision;
+    if (main115) await ecrit115(main115);
     if (serial === folderSerial) {
       state._syncPending = false;
       $('saveStatus').innerHTML = '<i class="live-dot ok"></i>SAUVEGARDÉ';
@@ -2993,6 +3099,7 @@ scheduleSave = function() {
   folderSerial++; state._syncPending = true; clearTimeout(saveTimer);
   $('saveStatus').innerHTML = '<i class="live-dot"></i>MODIFICATIONS NON SAUVEGARDÉES';
   setSaveButton030('dirty');
+  if (main115 && window.RepereFolderHost?.ready) main115.autorise().catch(() => {});
 };
 scheduleCloud = () => {};
 detectCloud = async () => {};
@@ -3091,11 +3198,12 @@ async function switchProject029(id){
   if(folderExports)throw Error('Un export est en cours. Attendez sa fin.');
   if(state._syncPending){askSave030(()=>switchProject029(id));return false;}
   await folderSaves;
-  const candidate=await folderWorkspace.get(id),saved=await candidate.store.project();
-  if(!saved)throw Error('Ce projet ne contient pas de révision valide.');
+  const candidate=await folderWorkspace.get(id),ancienne115=main115,neuve115=await mainPour115(candidate),annule115=e=>{if(neuve115!==ancienne115){neuve115.fermer();ancienne115?.peindre()}throw e};let saved;
+  try{saved=await candidate.store.project();await lu115(neuve115);if(!saved)throw Error('Ce projet ne contient pas de révision valide.');}catch(e){annule115(e)}
   // Valider avant de modifier le projet actif et le catalogue.
   RepereModel029.initialize(saved.data);
   await folderWorkspace.activate(id);
+  if(ancienne115&&ancienne115!==neuve115)await ancienne115.fermer();main115=neuve115;main115.peindre();
   folderStore=candidate.store;folderProjectInfo=candidate.info;folderRevision=remoteRevision=saved.revision;
   apply(saved.data,'local');state._syncPending=false;selection026.clear();setMode('select');await refreshObjects029(false);closeModal();$('saveStatus').textContent='SAUVEGARDÉ';setSaveButton030('saved');notify('Projet ouvert : '+state.title);
 }

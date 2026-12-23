@@ -1,6 +1,6 @@
-// Service worker de REPÈRE 1.14 (empreinte 606b4e56ecae)
-const CACHE = 'repere-606b4e56ecae';
-const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './app-15a3440848.js'];
+// Service worker de REPÈRE 1.15 (empreinte 936b855ea9c7)
+const CACHE = 'repere-936b855ea9c7';
+const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './app-23f0df1b6c.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(COQUILLE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

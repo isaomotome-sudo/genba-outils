@@ -34,5 +34,8 @@ TEHAI (手配) suit les commandes sur le plan. Un objet (porte, fenêtre, bardag
 
 La page publique ne contient qu'un exemple inventé ; le chantier tient dans un fichier `.json` à garder hors de ce dépôt. Le dossier commun reçoit `_tehai/`, avec la même règle que KŌTEI : un journal par poste. `site/tehai/` est la page d'installation. Lettres : IBM Plex (OFL), 手配 d'après Noto Sans JP (OFL).
 
+### La main (REPÈRE, SŪRYŌ, DANMEN)
+À plusieurs sur un dossier synchronisé, un seul poste modifie un projet et les autres lisent. Chaque poste n'écrit que `_main/<poste>.json` dans le dossier du projet ; a la main, parmi les postes vus depuis moins de huit minutes, celui qui l'a prise le premier. Avant de la prendre, on attend que les derniers fichiers annoncés soient arrivés ; avant d'écrire, on vérifie que le fichier du dossier est celui que l'on connaît, sinon la version locale est gardée à part. La pièce `LaMain` est la même dans les trois pages.
+
 ### Page d’accueil
 `site/index.html` présente les six outils (pourquoi, pour qui, comment, limites) ; ses captures sont dans `site/vitrine/` et dans les pages d’installation. Elles montrent toujours des données inventées.
