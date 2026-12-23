@@ -1,5 +1,5 @@
-// Service worker de TEHAI 0.1.1 (empreinte 1e9da45a407f)
-const CACHE = 'tehai-1e9da45a407f';
+// Service worker de TEHAI 0.2.0 (empreinte 294a46f3f082)
+const CACHE = 'tehai-294a46f3f082';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
