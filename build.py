@@ -218,12 +218,8 @@ def construire():
         (d / "sw.js").write_text(sw.replace("__NOM__", o["nom"]).replace("__VERSION__", version)
                                  .replace("__EMPREINTE__", empreinte).replace("__ID__", outil), encoding="utf-8")
         print(f"{o['nom']} {version} ({empreinte}) -> dist/{outil}/")
-    for p in (ROOT / "site").iterdir():  # site/<outil>/ : page d'accueil de l'outil
-        if p.is_dir() and p.name in OUTILS:
-            shutil.copytree(p, DIST / p.name / "bienvenue")
-    shutil.copytree(ROOT / "site" / "vitrine", DIST / "vitrine")  # captures de la page qui présente les outils
-    shutil.copy(ROOT / "site" / "index.html", DIST / "index.html")
-    shutil.copy(ROOT / "site" / "_headers", DIST / "_headers")
+    # site/ est écrit par pages/site.py : on le dépose par-dessus les outils.
+    shutil.copytree(ROOT / "site", DIST, dirs_exist_ok=True)
     (DIST / ".nojekyll").write_text("")
 
 

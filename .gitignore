@@ -11,3 +11,4 @@ node_modules/
 
 # KŌTEI : jamais de fichier de chantier dans ce dépôt public
 *[Kk][Oo][Tt][Ee][Ii]*.json
+__pycache__/
