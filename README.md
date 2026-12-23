@@ -37,5 +37,8 @@ La page publique ne contient qu'un exemple inventé ; le chantier tient dans un 
 ### La main (REPÈRE, SŪRYŌ, DANMEN)
 À plusieurs sur un dossier synchronisé, un seul poste modifie un projet et les autres lisent. Chaque poste n'écrit que `_main/<poste>.json` dans le dossier du projet ; a la main, parmi les postes vus depuis moins de huit minutes, celui qui l'a prise le premier. Avant de la prendre, on attend que les derniers fichiers annoncés soient arrivés ; avant d'écrire, on vérifie que le fichier du dossier est celui que l'on connaît, sinon la version locale est gardée à part. La pièce `LaMain` est la même dans les trois pages.
 
+### Pages d’installation
+`site/<outil>/`, publiées sous `<outil>/bienvenue/`, pour les six outils : installation, dossier partagé, premiers pas, travail à plusieurs. Leurs captures montrent un chantier inventé.
+
 ### Page d’accueil
 `site/index.html` présente les six outils (pourquoi, pour qui, comment, limites) ; ses captures sont dans `site/vitrine/` et dans les pages d’installation. Elles montrent toujours des données inventées.
