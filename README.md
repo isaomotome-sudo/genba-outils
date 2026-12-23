@@ -1,6 +1,8 @@
 # Genba — SŪRYŌ, DANMEN, TODOKE, REPÈRE, KŌTEI et TEHAI
 
-Six outils de chantier d'Antoine, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, joignable depuis le poste de travail Legendre) et par Cloudflare Pages (https://genba-outils.pages.dev/, bloqué chez Legendre) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
+Six outils de chantier d'Isao Motome, servis par GitHub Pages (https://isaomotome-sudo.github.io/genba-outils/, adresse principale) et par Cloudflare Pages (https://genba-outils.pages.dev/) et installables comme applications (Chrome, Edge, Android). Une fois installés, ils se mettent à jour d'eux-mêmes : la version publiée s'ouvre au lancement suivant, et une fenêtre restée ouverte affiche « Nouvelle version installée » avec un bouton Recharger.
+
+© 2026 Isao Motome. Tous droits réservés. TODOKE : aucune réutilisation, voir `LICENSE-TODOKE.txt`.
 
 `apps/` tient les sources telles que livrées (un fichier HTML par outil). `dist/` est ce que Cloudflare publie ; on le refait par `python3 build.py` (Python 3 et `cairosvg` pour les icônes). Le script ajoute à chaque outil son manifeste, ses icônes et son service worker, sans toucher au reste du fichier.
 

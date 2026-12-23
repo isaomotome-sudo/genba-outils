@@ -1,5 +1,6 @@
-// Service worker de TODOKE 0.15.1 (empreinte a8441dc52c2c)
-const CACHE = 'todoke-a8441dc52c2c';
+/* TODOKE — © 2026 Isao Motome. Tous droits réservés. Réutilisation interdite : voir LICENSE-TODOKE.txt */
+// Service worker de TODOKE 0.15.2 (empreinte b8ec856cba5b)
+const CACHE = 'todoke-b8ec856cba5b';
 const COQUILLE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

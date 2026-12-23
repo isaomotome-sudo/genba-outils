@@ -1,0 +1,26 @@
+TODOKE
+© 2026 Isao Motome. Tous droits réservés.
+Auteur : Isao Motome
+
+LICENCE : AUCUNE RÉUTILISATION
+
+1. Ce logiciel, son code, ses textes, ses dessins et son interface appartiennent à leur auteur. Leur mise en ligne ne vaut ni abandon ni cession de droits.
+
+2. L'auteur autorise seulement les personnes qu'il y a invitées à ouvrir et à installer TODOKE depuis son adresse d'origine, et à s'en servir pour remplir leurs propres pièces. Les pièces ainsi remplies leur appartiennent.
+
+3. Sans l'accord écrit et préalable de l'auteur, il est interdit, en tout ou en partie, gratuitement ou non :
+   - de copier, reproduire, extraire ou réutiliser le code ;
+   - de le modifier, l'adapter, le traduire ou en tirer une œuvre dérivée ;
+   - de le redistribuer, le publier, l'héberger ailleurs, le vendre ou le louer ;
+   - de l'incorporer à un autre logiciel ou service ;
+   - de retirer ou de modifier le nom de l'auteur et la présente licence ;
+   - de s'en servir pour la fouille de textes et de données ou pour l'entraînement de systèmes d'intelligence artificielle, l'auteur s'y opposant expressément.
+
+4. Restent réservés les droits que la loi ou les conditions de l'hébergeur accordent sans qu'on puisse y déroger.
+
+5. Les composants de tiers gardent leur propre licence et leurs auteurs : bibliothèques PDF, police de caractères, pictogrammes et signes de sécurité, dont les mentions figurent dans le code. Les formulaires et les logos d'entreprise ouverts dans TODOKE appartiennent à leurs propriétaires.
+
+6. Le logiciel est fourni en l'état, sans garantie. Les pièces produites restent sous la responsabilité de ceux qui les établissent et les signent.
+
+---
+ENGLISH SUMMARY: Copyright (c) 2026 Isao Motome. All rights reserved. No license is granted to copy, modify, redistribute, host, sell, reuse or train on this code, in whole or in part, without the author's prior written permission. Third-party components remain under their own licenses.

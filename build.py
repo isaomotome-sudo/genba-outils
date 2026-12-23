@@ -212,6 +212,9 @@ def construire():
             (d / nom).write_bytes(octets)
         for f in d.iterdir():
             assert f.stat().st_size < 25 * 1024 * 1024, f"{f} dépasse les 25 Mo admis par Cloudflare Pages"
+        if outil == "todoke":
+            sw = "/* TODOKE — © 2026 Isao Motome. Tous droits réservés. Réutilisation interdite : voir LICENSE-TODOKE.txt */\n" + sw
+            shutil.copy(ROOT / "LICENSE-TODOKE.txt", d / "LICENSE-TODOKE.txt")
         (d / "manifest.webmanifest").write_text(texte_manifeste, encoding="utf-8")
         for nom, octets in icones.items():
             (d / nom).write_bytes(octets)
