@@ -2,7 +2,6 @@
 import hashlib,json
 from pathlib import Path
 D=Path(__file__).resolve().parent;ILL=D/'illustration';COM=D.parent/'site/commun';K='#14201F';PI=json.loads((ILL/'pieces.json').read_text())
-PTS=dict(danmen=(727,640),suryo=(835,190),repere=(262,842),tehai=(524,447),kotei=(868,500),todoke=(905,652))
 CA=json.loads((ILL/'cadres.json').read_text()) # v : cadre dans le dessin de la scène ; m : place dans le monde (x, y, largeur, hauteur)
 ST='<style>path{fill-rule:evenodd}.T{fill:#14201F;fill-opacity:.12}.W{fill:#fff}.G{fill:#DDE3E1}.R{fill:#E5401F}.J{fill:#FFC400}.X{fill:%s}.K{fill:#14201F}</style>'
 FAIT={}
