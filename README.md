@@ -39,7 +39,7 @@ La page publique ne contient qu'un exemple inventé ; le chantier tient dans un 
 
 ### Le site
 `python3 pages/site.py` écrit `site/`, puis `python3 build.py` le publie dans `dist/` autour des applications.
-- `/` : les situations de chantier (`pages/accueil.py`, dessin dans `pages/dessin.py`)
+- `/` : les situations de chantier (`pages/accueil.py`, dessins dans `pages/illustration/`, montés et colorés par `pages/dessin.py`)
 - `/outils/` : les six outils ; `/partage/` : installer, recevoir et partager un dossier, travailler à plusieurs (`pages/outils.py`)
 - `/<outil>/bienvenue/` : installer l’outil et s’en servir (`pages/contenu/<outil>.html`)
 
